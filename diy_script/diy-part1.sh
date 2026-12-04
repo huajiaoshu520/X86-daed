@@ -21,8 +21,6 @@ sed -i 's/IMG_PREFIX:=/IMG_PREFIX:=$(LINUX_VERSION)-/g' include/image.mk
 #echo "src-git helloworld https://github.com/fw876/helloworld;dev" >> "feeds.conf.default"
 echo "src-git daed https://github.com/kenzok8/openwrt-daede" >> "feeds.conf.default"
 echo "src-git quickstart https://github.com/huajiaoshu520/quickstart" >> "feeds.conf.default"
-echo "src-link xboxdownload https://github.com/Zachery-Liu/luci-app-xboxdownload-openwrt" >> "feeds.conf.default"
-
 xboxdownload_feed="$(cd -- "$(dirname "${BASH_SOURCE[0]}")/../packages" && pwd -P)" || exit 1
 echo "src-link xboxdownload $xboxdownload_feed" >> "feeds.conf.default"
 
