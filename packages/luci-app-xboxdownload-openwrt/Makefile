@@ -34,7 +34,7 @@ endef
 SERVICE:=xboxdownload_openwrt
 DATA:=usr/share/$(SERVICE)
 ASSETS:=$(SERVICE)_$(PKG_SOURCE_VERSION)
-MENU:=usr/share/luci/menu.d/luci-app-$(SERVICE).json
+XBOXDOWNLOAD_MENU:=usr/share/luci/menu.d/luci-app-$(SERVICE).json
 
 define Package/$(PKG_NAME)/install
 	$(CP) $(PKG_BUILD_DIR)/package/root/. $(1)/
@@ -51,8 +51,8 @@ define Package/$(PKG_NAME)/install
 	sed -e "s/'require $(SERVICE)\\./'require $(ASSETS)./" -e "s|'$(SERVICE)/|'$(ASSETS)/|" \
 		$(1)/www/luci-static/resources/view/$(SERVICE).js > $(1)/www/luci-static/resources/view/$(ASSETS).js
 	rm $(1)/www/luci-static/resources/view/$(SERVICE).js
-	sed 's/"path": "$(SERVICE)"/"path": "$(ASSETS)"/' $(1)/$(MENU) > $(1)/$(MENU).tmp
-	mv $(1)/$(MENU).tmp $(1)/$(MENU)
+	sed 's/"path": "$(SERVICE)"/"path": "$(ASSETS)"/' $(1)/$(XBOXDOWNLOAD_MENU) > $(1)/$(XBOXDOWNLOAD_MENU).tmp
+	mv $(1)/$(XBOXDOWNLOAD_MENU).tmp $(1)/$(XBOXDOWNLOAD_MENU)
 endef
 
 define Package/$(PKG_NAME)/conffiles
