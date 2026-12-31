@@ -66,9 +66,9 @@ sed -i -e 's/29.6.1/29.10.2/g' \
 #chmod +x package/base-files/files/usr/libexec/docker/cli-plugins/docker-buildx
 
 # fw4 docker
-mkdir -p package/base-files/files/etc/docker
+mkdir -p files/etc/docker
 
-cat > package/base-files/files/etc/docker/daemon.json <<'EOF'
+cat > files/etc/docker/daemon.json <<'EOF'
 {
     "data-root": "/mnt/nvme0n1p1/docker",
     "log-level": "warn",
@@ -80,9 +80,9 @@ cat > package/base-files/files/etc/docker/daemon.json <<'EOF'
 }
 EOF
 
-mkdir -p package/base-files/files/etc/config
+mkdir -p files/etc/config
 
-cat > package/base-files/files/etc/config/dockerd <<'EOF'
+cat > files/etc/config/dockerd <<'EOF'
 config globals 'globals'
         option log_level 'warn'
         option iptables '0'
